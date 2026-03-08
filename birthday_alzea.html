@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Alzea</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:radial-gradient(circle at top,#1a0033,#000);
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+/* layar awal */
+
+#start{
+position:fixed;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:black;
+z-index:10;
+}
+
+button{
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:#ff4da6;
+color:white;
+box-shadow:0 0 20px pink;
+}
+
+/* judul */
+
+h1{
+font-size:42px;
+text-shadow:0 0 20px pink;
+}
+
+/* foto */
+
+.photo{
+width:230px;
+max-width:80%;
+height:auto;
+border-radius:20px;
+border:5px solid white;
+box-shadow:0 0 30px pink;
+margin-top:10px;
+}
+
+/* kue */
+
+.cake{
+position:relative;
+margin:30px auto;
+width:143px;
+height:91px;
+background:linear-gradient(#ff66b2,#ff1a8c);
+border-radius:14px;
+box-shadow:0 0 25px pink;
+}
+
+.cake:before{
+content:"";
+position:absolute;
+top:-13px;
+left:7px;
+width:130px;
+height:26px;
+background:white;
+border-radius:14px;
+}
+
+/* lilin */
+
+.candle{
+position:absolute;
+top:-40px;
+left:50%;
+transform:translateX(-50%);
+width:10px;
+height:35px;
+background:white;
+border-radius:4px;
+}
+
+.flame{
+width:14px;
+height:14px;
+background:orange;
+border-radius:50%;
+position:absolute;
+top:-12px;
+left:-2px;
+animation:flicker .25s infinite;
+}
+
+@keyframes flicker{
+0%{transform:scale(1)}
+50%{transform:scale(1.4)}
+100%{transform:scale(1)}
+}
+
+/* canvas fireworks */
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+</style>
+</head>
+
+<body onclick="blowCandle()">
+
+<div id="start">
+<h2>Just Click 🎁</h2>
+<button onclick="start()">Open</button>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<div id="content" style="display:none">
+
+<h1>🎉 Happy Birthday 🎉</h1>
+<h2>Alzea Salsabila</h2>
+
+<img src="./alzea.jpg" class="photo">
+<p>Assalamualaikum 25</p>
+<p>Semoga panjang umur, sehat selalu dan diberi winstreak ✨</p>
+
+<div class="cake">
+<div class="candle">
+<div class="flame" id="flame"></div>
+</div>
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="./oldlove.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* start */
+
+function start(){
+document.getElementById("start").style.display="none";
+document.getElementById("content").style.display="block";
+document.getElementById("music").play();
+}
+
+/* tiup lilin */
+
+function blowCandle(){
+let flame=document.getElementById("flame");
+if(flame){
+flame.style.display="none";
+}
+}
+
+/* fireworks */
+
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+function createFirework(){
+
+let x=Math.random()*canvas.width;
+let y=Math.random()*canvas.height*0.6;
+
+for(let i=0;i<40;i++){
+
+particles.push({
+x:x,
+y:y,
+angle:Math.random()*Math.PI*2,
+speed:Math.random()*4+1,
+life:60
+});
+
+}
+
+}
+
+function update(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach((p,i)=>{
+
+p.x+=Math.cos(p.angle)*p.speed;
+p.y+=Math.sin(p.angle)*p.speed;
+
+p.life--;
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,2,0,Math.PI*2);
+ctx.fillStyle="hsl("+Math.random()*360+",100%,60%)";
+ctx.fill();
+
+if(p.life<=0){
+particles.splice(i,1);
+}
+
+});
+
+requestAnimationFrame(update);
+
+}
+
+setInterval(createFirework,900);
+update();
+
+</script>
+
+</body>
+</html>
